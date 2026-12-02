@@ -59,7 +59,7 @@ async function saveVoice(request, jour) {
 
   await mkdir(folder, { recursive: true });
 
-  const type = request.headers["contents-type"] ?? "";
+  const type = request.headers["content-type"] ?? "";
   const extension = type.includes("mp4") ? "m4a" : "webm";
 
   const input = join(folder, `${id}.${extension}`);
