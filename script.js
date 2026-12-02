@@ -5,8 +5,7 @@ let recorder = null;
 let chunks = [];
 let jourEnregistrement = null;
 
-async function sendVoice(blob, type,jour) {
-
+async function sendVoice(blob, type, jour) {
   const response = await fetch(`/api/voix?jour=${encodeURIComponent(jour)}`, {
     method: "POST",
     headers: { "Content-Type": type },
@@ -21,37 +20,36 @@ async function sendVoice(blob, type,jour) {
   return resultat.url;
 }
 
-async function chargerAudios(jour){
+async function chargerAudios(jour) {
   const page = document.getElementById(jour);
-  if(!page) return;
+  if (!page) return;
 
   const liste = page.querySelector(".liste-audios");
-  if(!liste) return;
+  if (!liste) return;
 
   liste.innerHTML = "Chargement...";
 
   try {
     const response = await fetch(`/api/voix?jour=${encodeURIComponent(jour)}`);
-    if(!response.ok){
+    if (!response.ok) {
       throw new Error("Erreur de chargement");
     }
 
-
     const audios = await response.json();
-    liste.innerHTML= "";
+    liste.innerHTML = "";
 
-    if (audios.length === 0){
+    if (audios.length === 0) {
       liste.textContent = "Aucun enregistrement pour ce jour";
       return;
     }
 
-    audios.forEach((audio)=>{
+    audios.forEach((audio) => {
       const bloc = document.createElement("div");
       const lecteur = document.createElement("audio");
       const date = document.createElement("p");
 
       lecteur.controls = true;
-      lecteur.src= audio.url;
+      lecteur.src = audio.url;
 
       date.textContent = audio.date || "Enregistrement";
 
@@ -59,17 +57,16 @@ async function chargerAudios(jour){
       bloc.appendChild(lecteur);
       liste.appendChild(bloc);
     });
-
-  }catch (error){
+  } catch (error) {
     console.error(error);
-    liste.textContent="Impossible de charger les audios.";
+    liste.textContent = "Impossible de charger les audios.";
   }
 }
 
-  recordButton.addEventListener("click", async () => {
+recordButton.addEventListener("click", async () => {
   try {
     const stream = await navigator.mediaDevices.getUserMedia({
-      audio: true
+      audio: true,
     });
 
     jourEnregistrement = document.body.dataset.jour;
@@ -91,11 +88,10 @@ async function chargerAudios(jour){
       try {
         await sendVoice(blob, type, jourEnregistrement);
         await chargerAudios(jourEnregistrement);
-
       } catch (error) {
         console.error(error);
         alert("Impossible d'enregistrer : " + error.message);
-      }finally{
+      } finally {
         recordButton.disabled = false;
         stopButton.disabled = true;
       }
@@ -105,7 +101,6 @@ async function chargerAudios(jour){
 
     recordButton.disabled = true;
     stopButton.disabled = false;
-
   } catch (error) {
     console.error(error);
     alert("Impossible d'accéder au microphone.");
@@ -149,7 +144,15 @@ window.changerJour = changerJour;
 const params = new URLSearchParams(window.location.search);
 const jourChoisi = params.get("jour");
 
-const joursValides = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"];
+const joursValides = [
+  "lundi",
+  "mardi",
+  "mercredi",
+  "jeudi",
+  "vendredi",
+  "samedi",
+  "dimanche",
+];
 
 const jourInitial = joursValides.includes(jourChoisi) ? jourChoisi : "lundi";
 

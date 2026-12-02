@@ -4,16 +4,22 @@
 
 
         .calendrier {
+            width: 100%;
+            height: 100%;
             background-color:#64754b;
             font-family: "overtime-lcd-pro", sans-serif;
             font-weight: 700;
             font-style: normal;
             color: black;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
         }
         
         .contenu-page {
             display: none;
-            padding: 10px;
+            padding: 2%;
+            flex: 1;
         }
 
         .contenu-page.actif{
@@ -24,21 +30,17 @@
             padding: 10px;
         }
 
-        .bouton-jour.actif {
-            color: rgb(102, 167, 19);
-        }
-
         .entete {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin:20px 20px 10px 20px;
+            margin: 2% 3%;
+            gap: 10px;
         }
 
         .separateur {
             border: 1px solid black;
-            margin: 20px;
-            margin-top: 0;
+            margin: 2%;
         }
 
         .liste-audios {
@@ -46,16 +48,16 @@
             flex-direction: column;
             align-items: center;
             gap: 10px;
-            margin: 20px;
+            margin: 3%;
         }
 
         h2 {
-            margin: 10px 20px;
+            margin: 10px 3%;
         }
 
         .footer {
-            bottom: 0;
             width: 100%;
+            margin-top: auto;
             padding: 10px 0;
         }
 
@@ -63,33 +65,42 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin:20px 20px 20px 20px;
+            gap:10px;
+            margin:2% 3%;
         }
 
         .jours{
             display: flex;
             justify-content: space-between;
-            margin: 20px;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 3%;
         }
 
         .dates{
-            background-color: #64754b;
-            padding: 20px;
-        }
+            flex: 1 1 60px;
+            min-width: 0;
+            background-color: transparent;
+            border-color: transparent;
+            border: 1px solid transparent;
+            color: black;
+            padding: 12px 5px;
+            font-family: inherit;
+            cursor:pointer;
 
-        .dates:active{
-            background-color: #242b19;
-            border: 1px solid black;
-            color: #ffffff;
         }
 
         .container_jours{
-            margin: 20px auto;
+            width: 94%;
+            margin: 3% auto;
             border: 1px solid black;
             text-align: center;
-            width: 97%;
         }
 
         .dates.actif {
             border: 2px solid black;
+            background-color: #242b19;
+            border: 1px solid black;
+            color: #ffffff;
         }
