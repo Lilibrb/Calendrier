@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://use.typekit.net/amw0mlw.css">
+</head>
+
+<body>
+    <div id="accueil" class="calendrier">
+        <div class="entete">
+            <h1>AGENDA</h1>
+            <h1>JANVIER</h1>
+        </div>
+        <hr class="separateur">
+
+        <div class="jours">
+        <button class="dates" onclick="selectionnerJour('lundi')">
+            <h1>LUN</h1>
+            <h1>11</h1>
+        </button>
+        <button class="dates" onclick="selectionnerJour('mardi')">
+            <h1>MAR</h1>
+            <h1>12</h1>
+        </button>
+        <button class="dates" onclick="selectionnerJour('mercredi')">
+            <h1>MER</h1>
+            <h1>13</h1>
+        </button>
+        <button class="dates" onclick="selectionnerJour('jeudi')">
+            <h1>JEU</h1>
+            <h1>14</h1>
+        </button>
+        <button class="dates" onclick="selectionnerJour('vendredi')">
+            <h1>VEN</h1>
+            <h1>15</h1>
+        </button>
+        <button class="dates" onclick="selectionnerJour('samedi')">
+            <h1>SAM</h1>
+            <h1>16</h1>
+        </button>
+        <button class="dates" onclick="selectionnerJour('dimanche')">
+            <h1>DIM</h1>
+            <h1>17</h1>
+        </button>
+        </div>
+    
+        <div class="container_jours">
+            <h1 id="jour-selectionne">LUN 11</h1>
+            <h1 id="evenements">— VIDE —</h1>
+            <h1 style="color: rgb(135, 1, 1);">● REC POUR ENREGISTRER</h1>
+        </div>
+    
+    <footer class="footer">
+        <div class="basdepage">
+        <h2 class="ecouter">MOLETTE JOUR</h2>
+        <h2>OK ENTRER</h2>
+        <h2>● REC NOUVEAU</h2>
+        </div>
+    </footer>
+    </div>
+    <script>
+    const informationsJours ={
+        lundi : "LUN 11",
+        mardi : "MAR 12",
+        mercredi : "MER 13",
+        jeudi : "JEU 14",
+        vendredi : "VEN 15",
+        samedi : "SAM 16",
+        dimanche : "DIM 17"
+    };
+
+    function selectionnerJour(jour){
+        document.getElementById("jour-selectionne").textContent =
+        informationsJours[jour];
+
+        document.querySelectorAll(".dates").forEach((bouton)=> {
+            bouton.classList.remove("actif");
+        });
+
+        document.querySelectorAll(".dates").forEach((bouton) => {
+            if(bouton.querySelector("h1").textContent.toLowerCase() ===
+            jour.substring(0,3)) {
+            bouton.classList.add("actif");
+            }
+
+        selectionnerJour("lundi")
+
+        })
+    }
+</script>
+</body>
+</html>

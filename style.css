@@ -2,7 +2,8 @@
             border: 1px solid red;
         } */
 
-        body{
+
+        .calendrier {
             background-color:#64754b;
             font-family: "overtime-lcd-pro", sans-serif;
             font-weight: 700;
@@ -53,7 +54,6 @@
         }
 
         .footer {
-            position: fixed;
             bottom: 0;
             width: 100%;
             padding: 10px 0;
@@ -64,4 +64,32 @@
             justify-content: space-between;
             align-items: center;
             margin:20px 20px 20px 20px;
+        }
+
+        .jours{
+            display: flex;
+            justify-content: space-between;
+            margin: 20px;
+        }
+
+        .dates{
+            background-color: #64754b;
+            padding: 20px;
+        }
+
+        .dates:active{
+            background-color: #242b19;
+            border: 1px solid black;
+            color: #ffffff;
+        }
+
+        .container_jours{
+            margin: 20px auto;
+            border: 1px solid black;
+            text-align: center;
+            width: 97%;
+        }
+
+        .dates.actif {
+            border: 2px solid black;
         }

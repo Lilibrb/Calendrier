@@ -146,4 +146,11 @@ function changerJour(jour) {
 
 window.changerJour = changerJour;
 
-chargerAudios(document.body.dataset.jour || "lundi");
+const params = new URLSearchParams(window.location.search);
+const jourChoisi = params.get("jour");
+
+const joursValides = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"];
+
+const jourInitial = joursValides.includes(jourChoisi) ? jourChoisi : "lundi";
+
+changerJour(jourInitial);

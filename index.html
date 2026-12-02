@@ -8,9 +8,11 @@
     <link rel="stylesheet" href="https://use.typekit.net/amw0mlw.css">
 </head>
 
-<body>
+<body data-jour="lundi">
 
-    <section id="accueil"></section>
+    <canvas id="canvas" layoutsubtree>    </canvas>   
+
+<div id="calendrier" class="calendrier">
 
 <div id="lundi" class="contenu-page actif">
     <div class="entete">
@@ -22,7 +24,7 @@
         <h2>↵ Agenda</h2>
     </div>
         <div class="liste-audios"></div>
-    </div>
+     </div>
 
     <div id="mardi" class="contenu-page">
         <div class="entete">
@@ -101,19 +103,9 @@
     <button id="stop" disabled>■ STOP</button>
     </div>
 
-    <div class="onglets_jours">
-        <button class="bouton-jour actif" onclick="changerJour('lundi')">Lundi</button>
-        <button class="bouton-jour" onclick="changerJour('mardi')">Mardi</button>
-        <button class="bouton-jour" onclick="changerJour('mercredi')">Mercredi</button>
-        <button class="bouton-jour" onclick="changerJour('jeudi')">Jeudi</button>
-        <button class="bouton-jour" onclick="changerJour('vendredi')">Vendredi</button>
-        <button class="bouton-jour" onclick="changerJour('samedi')">Samedi</button>
-        <button class="bouton-jour" onclick="changerJour('dimanche')">Dimanche</button>
-    </div>
-
-    <div class="nouveau">
+    <!-- <div class="nouveau">
         <h1>+ NOUVEAU</h1>
-    </div>
+    </div> -->
 
     <footer class="footer">
         <hr class="separateur">
@@ -124,6 +116,8 @@
         </div>
     </footer>
 
+
     <script type="module" src="script.js"></script>
+    <script type="module" src="scene.js"></script>
 </body>
 </html>

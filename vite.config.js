@@ -1,4 +1,5 @@
 import { defineConfig } from "vite";
+import { nodePolyfills } from "vite-plugin-node-polyfills";
 
 export default defineConfig({
   server: {
@@ -12,5 +13,7 @@ export default defineConfig({
         changeorigin: true
     }
   }
-}
+}, plugins:[
+  nodePolyfills(),
+]
 });
