@@ -2,10 +2,16 @@
             border: 1px solid red;
         } */
 
+        html, body {
+            margin: 0;
+            width: 100%;
+            height: 100%;
+        }
+
 
         .calendrier {
             width: 100%;
-            height: 100%;
+            height: 100vh;
             background-color:#64754b;
             font-family: "overtime-lcd-pro", sans-serif;
             font-weight: 700;
@@ -46,9 +52,27 @@
         .liste-audios {
             display: flex;
             flex-direction: column;
-            align-items: center;
-            gap: 10px;
-            margin: 3%;
+            align-items: stretch;
+            gap: 12px;
+            margin: 20px;
+            font-family: inherit;
+        }
+
+        .evenement-audio{
+            padding: 12px 15px;
+            color: black;
+            font-size: 20px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .evenement-audio.selectionne{
+            background-color: #242b19;
+            color: white;
+        }
+
+        .evenement-audio.selectionne::before{
+            content:"▶";
         }
 
         h2 {
@@ -94,7 +118,7 @@
         .container_jours{
             width: 94%;
             margin: 3% auto;
-            border: 1px solid black;
+            border: 2px solid black;
             text-align: center;
         }
 
@@ -104,3 +128,63 @@
             border: 1px solid black;
             color: #ffffff;
         }
+
+        #accueil{
+            position:relative;
+            isolation: isolate;
+        }
+
+        #ecran_chargement {
+            position: absolute;
+            inset: 0;
+            z-index:100;
+            background-color: #64754b;
+            color: black;
+            font-family: "overtime-lcd-pro", sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap:25px;
+
+        }
+
+        #ecran_chargement.termine {
+            display: none;
+        }
+
+        .barre_chargement {
+            width: 65%;
+            height: 15px;
+            border: 2px solid black;
+            box-sizing: border-box;
+            overflow: hidden;
+        }
+
+        #progression {
+            width: 0%;
+            height: 100%;
+            background-color: #242b19;
+            animation: progression 3s linear forwards;
+        }
+
+        #contenu_accueil {
+            display: none;
+            width: 100%;
+            height: 100%;
+            flex-direction: column;
+        }
+
+        #contenu_accueil.charge {
+            display: flex;
+        }
+
+        @keyframes progression {
+    from {
+        width: 0%;
+    }
+    to {
+        width: 100%;
+    }
+}
+

@@ -11,6 +11,21 @@
 <body>
     <canvas id="canvas" layoutsubtree></canvas>
     <div id="accueil" class="calendrier">
+
+        <div id="ecran_chargement">
+            <h1>INITIALISATION</h1>
+            <p>AGENDA AUDIO</p>
+
+            <div class="barre_chargement">
+                <div id="progression"></div>
+            </div>
+
+            <p id="message_chargement">VEUILLEZ PATIENTER...</p>
+            <h1 id="signal_ok">SIGNAL OK</h1>
+        </div>
+
+        <div id="contenu_accueil">
+
         <div class="entete">
             <h1>AGENDA</h1>
             <h1>JANVIER</h1>
@@ -61,6 +76,7 @@
         <h2>● REC NOUVEAU</h2>
         </div>
     </footer>
+    </div>
     </div>
     <script type="module" src="accueil.js"></script>
     <script type="module" src="scene.js"></script>

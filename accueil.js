@@ -56,4 +56,21 @@ function selectionnerJour(jour) {
   actualiserNombreEvenements(jour);
 }
 
+function terminerChargement() {
+    const ecran = document.getElementById("ecran_chargement");
+    const contenu = document.getElementById("contenu_accueil");
+
+    if (!ecran || !contenu) return;
+
+    document.getElementById("signal_ok").style.display = "block";
+
+    setTimeout(() => {
+    ecran.style.display = "none";
+    contenu.classList.add("charge");
+},500);
+}
+
+setTimeout(terminerChargement, 3000);
+
+
 window.selectionnerJour = selectionnerJour;

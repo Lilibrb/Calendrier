@@ -5,6 +5,31 @@ let recorder = null;
 let chunks = [];
 let jourEnregistrement = null;
 
+let lecteurAudio = new Audio();
+
+function ecouterEvenementSelectionne(){
+  const evenement = document.querySelector(
+    ".contenut-page.actif .evenement-audio.selectionne"
+  );
+
+  if (!evenement) return;
+
+  lecteurAudio.pause();
+  lecteurAudio.currentTime = 0;
+  lecteurAudio.src = evenement.dataset.url;
+
+  lecteurAudio.play().catch((error)=> {
+    console.error("Erreur de lecture :", error);
+  });
+}
+
+function arreterLecture(){
+  lecteurAudio.pause();
+}
+
+window.ecouterEvenementSelectionne = ecouterEvenementSelectionne;
+window.arreterLecture = arreterLecture;
+
 async function sendVoice(blob, type, jour) {
   const response = await fetch(`/api/voix?jour=${encodeURIComponent(jour)}`, {
     method: "POST",
@@ -27,7 +52,7 @@ async function chargerAudios(jour) {
   const liste = page.querySelector(".liste-audios");
   if (!liste) return;
 
-  liste.innerHTML = "Chargement...";
+  liste.innerHTML = "CHARGEMENT...";
 
   try {
     const response = await fetch(`/api/voix?jour=${encodeURIComponent(jour)}`);
@@ -36,27 +61,31 @@ async function chargerAudios(jour) {
     }
 
     const audios = await response.json();
+
     liste.innerHTML = "";
 
     if (audios.length === 0) {
-      liste.textContent = "Aucun enregistrement pour ce jour";
+      liste.textContent = "AUCUN EVENEMENT";
       return;
     }
 
-    audios.forEach((audio) => {
-      const bloc = document.createElement("div");
-      const lecteur = document.createElement("audio");
-      const date = document.createElement("p");
+    audios.forEach((audio, index) => {
+    const evenement = document.createElement("div");
+    evenement.classList.add("evenement-audio");
 
-      lecteur.controls = true;
-      lecteur.src = audio.url;
+    evenement.dataset.url = audio.url;
+    evenement.dataset.index = index;
 
-      date.textContent = audio.date || "Enregistrement";
+    const date = document.createElement("span");
+    date.textContent = audio.date || "ENREGISTREMENT";
 
-      bloc.appendChild(date);
-      bloc.appendChild(lecteur);
-      liste.appendChild(bloc);
+    evenement.appendChild(date);
+    liste.appendChild(evenement);
     });
+
+    liste.querySelector(".evenement-audio")
+    ?.classList.add("selectionne")
+
   } catch (error) {
     console.error(error);
     liste.textContent = "Impossible de charger les audios.";
