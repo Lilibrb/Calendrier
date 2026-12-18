@@ -33,23 +33,21 @@ async function actualiserNombreEvenements(jour) {
 }
 
 function selectionnerJour(jour) {
-    if (!informationsJours[jour]) return;
+  if (!informationsJours[jour]) return;
 
-    const titre = document.getElementById("jour-selectionne");
+  const titre = document.getElementById("jour-selectionne");
 
-    if (titre) {
-        titre.textContent = informationsJours[jour];
-    }
+  if (titre) {
+    titre.textContent = informationsJours[jour];
+  }
 
-    document.querySelectorAll(".dates").forEach((bouton) => {
-        bouton.classList.remove("actif");
+  document.querySelectorAll(".dates").forEach((bouton) => {
+    bouton.classList.remove("actif");
 
-    const texte = bouton.querySelector("h1")?.textContent
-    .trim()
-    .toLowerCase();
+    const texte = bouton.querySelector("h2")?.textContent.trim().toLowerCase();
 
     if (texte?.startsWith(jour.substring(0, 3))) {
-        bouton.classList.add("actif");
+      bouton.classList.add("actif");
     }
   });
 
@@ -57,20 +55,19 @@ function selectionnerJour(jour) {
 }
 
 function terminerChargement() {
-    const ecran = document.getElementById("ecran_chargement");
-    const contenu = document.getElementById("contenu_accueil");
+  const ecran = document.getElementById("ecran_chargement");
+  const contenu = document.getElementById("contenu_accueil");
 
-    if (!ecran || !contenu) return;
+  if (!ecran || !contenu) return;
 
-    document.getElementById("signal_ok").style.display = "block";
+  // document.getElementById("signal_ok").style.display = "block";
 
-    setTimeout(() => {
+  setTimeout(() => {
     ecran.style.display = "none";
     contenu.classList.add("charge");
-},500);
+  }, 500);
 }
 
 setTimeout(terminerChargement, 3000);
-
 
 window.selectionnerJour = selectionnerJour;

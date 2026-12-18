@@ -1,84 +1,82 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Document</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://use.typekit.net/amw0mlw.css">
-</head>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="https://use.typekit.net/amw0mlw.css" />
+  </head>
 
-<body>
+  <body>
     <canvas id="canvas" layoutsubtree></canvas>
     <div id="accueil" class="calendrier">
+      <div id="ecran_chargement">
+        <h2>INITIALISATION</h2>
+        <p>AGENDA AUDIO</p>
 
-        <div id="ecran_chargement">
-            <h1>INITIALISATION</h1>
-            <p>AGENDA AUDIO</p>
-
-            <div class="barre_chargement">
-                <div id="progression"></div>
-            </div>
-
-            <p id="message_chargement">VEUILLEZ PATIENTER...</p>
-            <h1 id="signal_ok">SIGNAL OK</h1>
+        <div class="barre_chargement">
+          <div id="progression"></div>
         </div>
 
-        <div id="contenu_accueil">
+        <p id="message_chargement">VEUILLEZ PATIENTER...</p>
+        <h2 id="signal_ok">SIGNAL OK</h2>
+      </div>
 
+      <div id="contenu_accueil">
         <div class="entete">
-            <h1>AGENDA</h1>
-            <h1>JANVIER</h1>
+          <h2>AGENDA</h2>
+          <h2>JANVIER</h2>
         </div>
-        <hr class="separateur">
+        <hr class="separateur" />
 
         <div class="jours">
-        <button class="dates" onclick="selectionnerJour('lundi')">
-            <h1>LUN</h1>
-            <h1>11</h1>
-        </button>
-        <button class="dates" onclick="selectionnerJour('mardi')">
-            <h1>MAR</h1>
-            <h1>12</h1>
-        </button>
-        <button class="dates" onclick="selectionnerJour('mercredi')">
-            <h1>MER</h1>
-            <h1>13</h1>
-        </button>
-        <button class="dates" onclick="selectionnerJour('jeudi')">
-            <h1>JEU</h1>
-            <h1>14</h1>
-        </button>
-        <button class="dates" onclick="selectionnerJour('vendredi')">
-            <h1>VEN</h1>
-            <h1>15</h1>
-        </button>
-        <button class="dates" onclick="selectionnerJour('samedi')">
-            <h1>SAM</h1>
-            <h1>16</h1>
-        </button>
-        <button class="dates" onclick="selectionnerJour('dimanche')">
-            <h1>DIM</h1>
-            <h1>17</h1>
-        </button>
+          <button class="dates" onclick="selectionnerJour('lundi')">
+            <h2>LUN</h2>
+            <h2>11</h2>
+          </button>
+          <button class="dates" onclick="selectionnerJour('mardi')">
+            <h2>MAR</h2>
+            <h2>12</h2>
+          </button>
+          <button class="dates" onclick="selectionnerJour('mercredi')">
+            <h2>MER</h2>
+            <h2>13</h2>
+          </button>
+          <button class="dates" onclick="selectionnerJour('jeudi')">
+            <h2>JEU</h2>
+            <h2>14</h2>
+          </button>
+          <button class="dates" onclick="selectionnerJour('vendredi')">
+            <h2>VEN</h2>
+            <h2>15</h2>
+          </button>
+          <button class="dates" onclick="selectionnerJour('samedi')">
+            <h2>SAM</h2>
+            <h2>16</h2>
+          </button>
+          <button class="dates" onclick="selectionnerJour('dimanche')">
+            <h2>DIM</h2>
+            <h2>17</h2>
+          </button>
         </div>
-    
+
         <div class="container_jours">
-            <h1 id="jour-selectionne">LUN 11</h1>
-            <h1 id="nombre-evenements">— VIDE —</h1>
-            <h1 style="color: rgb(135, 1, 1);">● REC POUR ENREGISTRER</h1>
+          <h2 id="jour-selectionne">LUN 11</h2>
+          <h2 id="nombre-evenements">— VIDE —</h2>
+          <h2 style="color: rgb(135, 1, 1)">● REC POUR ENREGISTRER</h2>
         </div>
-    
-    <footer class="footer">
-        <div class="basdepage">
-        <h2 class="ecouter">MOLETTE JOUR</h2>
-        <h2>OK ENTRER</h2>
-        <h2>● REC NOUVEAU</h2>
-        </div>
-    </footer>
-    </div>
+
+        <footer class="footer">
+          <div class="basdepage">
+            <h2 class="ecouter">MOLETTE JOUR</h2>
+            <h2>OK ENTRER</h2>
+            <h2>● REC NOUVEAU</h2>
+          </div>
+        </footer>
+      </div>
     </div>
     <script type="module" src="accueil.js"></script>
     <script type="module" src="scene.js"></script>
-</body>
+  </body>
 </html>

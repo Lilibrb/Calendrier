@@ -72,8 +72,10 @@ async function saveVoice(request, jour) {
       "-y",
       "-i",
       input,
-      "-codec:a","libmp3lame",
-      "-q:a","4",
+      "-codec:a",
+      "libmp3lame",
+      "-q:a",
+      "4",
       output,
     ]);
   } finally {
@@ -83,31 +85,31 @@ async function saveVoice(request, jour) {
   return `/voix/${jour}/${id}.mp3`;
 }
 
-async function getVoices(jour){
-  if(!JOURS.includes(jour)){
+async function getVoices(jour) {
+  if (!JOURS.includes(jour)) {
     throw new Error("Jour invalide");
   }
 
-  const folder = join(VOICES_FOLDER,jour);
-  await mkdir(folder,{recursive: true});
+  const folder = join(VOICES_FOLDER, jour);
+  await mkdir(folder, { recursive: true });
 
   const fichiers = await readdir(folder);
 
   const audios = await Promise.all(
     fichiers
-    .filter(fichier => fichier.endsWith("mp3"))
-    .map(async fichier => {
-      const infos = await stat(join(folder, fichier));
+      .filter((fichier) => fichier.endsWith("mp3"))
+      .map(async (fichier) => {
+        const infos = await stat(join(folder, fichier));
 
-      return {
-        url: `/voix/${jour}/${fichier}`,
-        date: infos.birthtime.toLocaleString("fr-FR"),
-        timestamp: infos.birthtimeMs
-      };
-    })
+        return {
+          url: `/voix/${jour}/${fichier}`,
+          date: infos.birthtime.toLocaleString("fr-FR"),
+          timestamp: infos.birthtimeMs,
+        };
+      }),
   );
 
-  return audios.sort((a,b)=> b.timestamp - a.timestamp);
+  return audios.sort((a, b) => b.timestamp - a.timestamp);
 }
 
 function sendVoiceFile(response, jour, name) {
@@ -164,26 +166,28 @@ const server = createServer(async (request, response) => {
     return;
   }
 
-  if (request.method === "GET" && url.pathname === "/api/voix"){
-    try{
+  if (request.method === "GET" && url.pathname === "/api/voix") {
+    try {
       const jour = url.searchParams.get("jour");
       const audios = await getVoices(jour);
 
       response.writeHead(200, {
-        "Content-Type": "application/json"
+        "Content-Type": "application/json",
       });
 
       response.end(JSON.stringify(audios));
-    }catch(error){
-    console.error(error);
+    } catch (error) {
+      console.error(error);
 
-    response.writeHead(400, {
-      "Content-Type":"application/json"
-    });
+      response.writeHead(400, {
+        "Content-Type": "application/json",
+      });
 
-    response.end(JSON.stringify({
-      error: error.message
-    }))
+      response.end(
+        JSON.stringify({
+          error: error.message,
+        }),
+      );
     }
     return;
   }
@@ -196,16 +200,16 @@ const server = createServer(async (request, response) => {
   }
 
   const fichiers = {
-  "/": ["index.html", "text/html"],
-  "/index.html":["index.html", "text/html"],
-  "/script.js": ["script.js", "text/javascript"]
+    "/": ["index.html", "text/html"],
+    "/index.html": ["index.html", "text/html"],
+    "/script.js": ["script.js", "text/javascript"],
   };
 
-  if (request.method === "GET" && fichiers[url.pathname]){
+  if (request.method === "GET" && fichiers[url.pathname]) {
     const [nom, type] = fichiers[url.pathname];
 
-    response.writeHead(200,{
-      "Content-Type": type
+    response.writeHead(200, {
+      "Content-Type": type,
     });
 
     createReadStream(nom).pipe(response);
