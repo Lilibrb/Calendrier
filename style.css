@@ -2,190 +2,198 @@
             border: 1px solid red;
         } */
 
-        html, body {
-            margin: 0;
-            width: 100%;
-            height: 100%;
-        }
+ html,
+ body {
+     margin: 0;
+     width: 100%;
+     height: 100%;
+ }
 
 
-        .calendrier {
-            width: 100%;
-            height: 100vh;
-            background-color:#64754b;
-            font-family: "overtime-lcd-pro", sans-serif;
-            font-weight: 700;
-            font-style: normal;
-            color: black;
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-        }
-        
-        .contenu-page {
-            display: none;
-            padding: 2%;
-            flex: 1;
-        }
+ .calendrier {
+     width: 100%;
+     height: 100vh;
+     background-color: #64754b;
+     font-family: "overtime-lcd-pro", sans-serif;
+     font-weight: 700;
+     font-style: normal;
+     color: black;
+     display: flex;
+     flex-direction: column;
+     overflow: hidden;
+ }
 
-        .contenu-page.actif{
-            display: block;
-        }
+ .contenu-page {
+     display: none;
+     padding: 2%;
+     flex: 1;
+ }
 
-        .bouton-jour {
-            padding: 10px;
-        }
+ .contenu-page.actif {
+     display: block;
+ }
 
-        .entete {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin: 2% 3%;
-            gap: 10px;
-        }
+ .bouton-jour {
+     padding: 10px;
+ }
 
-        .separateur {
-            border: 1px solid black;
-            margin: 2%;
-        }
+ .entete {
+     display: flex;
+     justify-content: space-between;
+     align-items: center;
+     margin: 2% 3%;
+     gap: 10px;
+ }
 
-        .liste-audios {
-            display: flex;
-            flex-direction: column;
-            align-items: stretch;
-            gap: 12px;
-            margin: 20px;
-            font-family: inherit;
-        }
+ .separateur {
+     border: 1px solid black;
+     margin: 2%;
+ }
 
-        .evenement-audio{
-            padding: 12px 15px;
-            color: black;
-            font-size: 20px;
-            width: 100%;
-            box-sizing: border-box;
-        }
+ .liste-audios {
+     display: flex;
+     flex-direction: column;
+     align-items: stretch;
+     gap: 12px;
+     margin: 20px;
+     font-family: inherit;
+     overflow-y: scroll;
+     height: 400px;
+ }
 
-        .evenement-audio.selectionne{
-            background-color: #242b19;
-            color: white;
-        }
+ /* .evenement-audio {
+     padding: 12px 15px;
+     color: black;
+     font-size: 20px;
+     width: 100%;
+     box-sizing: border-box;
+ }
 
-        .evenement-audio.selectionne::before{
-            content:"▶";
-            margin: 5px 10px 5px 0px;
-        }
+ .evenement-audio.selectionne {
+     background-color: #242b19;
+     color: white;
+ }
 
-        h2 {
-            margin: 10px 3%;
-        }
+ .evenement-audio.selectionne::before {
+     content: "▶";
+     margin: 5px 10px 5px 0px;
+ } */
 
-        .footer {
-            width: 100%;
-            margin-top: auto;
-            padding: 10px 0;
-        }
+ h2 {
+     margin: 10px 3%;
+ }
 
-        .basdepage {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap:10px;
-            margin:2% 3%;
-        }
+ .footer {
+     width: 100%;
+     padding: 10px 0;
+ }
 
-        .jours{
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin: 3%;
-        }
+ .basdepage {
+     display: flex;
+     justify-content: space-between;
+     align-items: center;
+     gap: 10px;
+     margin: 2% 3%;
+ }
 
-        .dates{
-            flex: 1 1 60px;
-            min-width: 0;
-            background-color: transparent;
-            border-color: transparent;
-            border: 1px solid transparent;
-            color: black;
-            padding: 12px 5px;
-            font-family: inherit;
-            cursor:pointer;
+ .jours {
+     display: flex;
+     justify-content: space-between;
+     align-items: center;
+     flex-wrap: wrap;
+     gap: 8px;
+     margin: 3%;
+ }
 
-        }
+ .dates {
+     flex: 1 1 60px;
+     min-width: 0;
+     background-color: transparent;
+     border-color: transparent;
+     border: 1px solid transparent;
+     color: black;
+     padding: 12px 5px;
+     font-family: inherit;
+     cursor: pointer;
 
-        .container_jours{
-            width: 94%;
-            margin: 3% auto;
-            border: 2px solid black;
-            text-align: center;
-        }
+ }
 
-        .dates.actif {
-            border: 2px solid black;
-            background-color: #242b19;
-            border: 1px solid black;
-            color: #ffffff;
-        }
+ .container_jours {
+     width: 94%;
+     margin: 3% auto;
+     border: 2px solid black;
+     text-align: center;
+ }
 
-        #accueil{
-            position:relative;
-            isolation: isolate;
-        }
+ .dates.actif {
+     border: 2px solid black;
+     background-color: #242b19;
+     border: 1px solid black;
+     color: #ffffff;
+ }
 
-        #ecran_chargement {
-            position: absolute;
-            inset: 0;
-            z-index:100;
-            background-color: #64754b;
-            color: black;
-            font-family: "overtime-lcd-pro", sans-serif;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            gap:25px;
+ #accueil {
+     position: relative;
+     isolation: isolate;
+ }
 
-        }
+ #ecran_chargement {
+     position: absolute;
+     inset: 0;
+     z-index: 100;
+     background-color: #64754b;
+     color: black;
+     font-family: "overtime-lcd-pro", sans-serif;
+     display: flex;
+     flex-direction: column;
+     justify-content: center;
+     align-items: center;
+     gap: 25px;
 
-        #ecran_chargement.termine {
-            display: none;
-        }
+ }
 
-        .barre_chargement {
-            width: 65%;
-            height: 15px;
-            border: 2px solid black;
-            box-sizing: border-box;
-            overflow: hidden;
-        }
+ #ecran_chargement.termine {
+     display: none;
+ }
 
-        #progression {
-            width: 0%;
-            height: 100%;
-            background-color: #242b19;
-            animation: progression 3s linear forwards;
-        }
+ .barre_chargement {
+     width: 65%;
+     height: 15px;
+     border: 2px solid black;
+     box-sizing: border-box;
+     overflow: hidden;
+ }
 
-        #contenu_accueil {
-            display: none;
-            width: 100%;
-            height: 100%;
-            flex-direction: column;
-        }
+ #progression {
+     width: 0%;
+     height: 100%;
+     background-color: #242b19;
+     animation: progression 3s linear forwards;
+ }
 
-        #contenu_accueil.charge {
-            display: flex;
-        }
+ #contenu_accueil {
+     display: none;
+     width: 100%;
+     height: 100%;
+     flex-direction: column;
+ }
 
-        @keyframes progression {
-    from {
-        width: 0%;
-    }
-    to {
-        width: 100%;
-    }
-}
+ #contenu_accueil.charge {
+     display: flex;
+ }
 
+ @keyframes progression {
+     from {
+         width: 0%;
+     }
+
+     to {
+         width: 100%;
+     }
+ }
+
+
+
+ audio::-webkit-media-controls-panel {
+     background-color: white;
+ }

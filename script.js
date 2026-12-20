@@ -7,9 +7,9 @@ let jourEnregistrement = null;
 
 let lecteurAudio = new Audio();
 
-function ecouterEvenementSelectionne(){
+function ecouterEvenementSelectionne() {
   const evenement = document.querySelector(
-    ".contenut-page.actif .evenement-audio.selectionne"
+    ".contenu-page.actif .evenement-audio.selectionne",
   );
 
   if (!evenement) return;
@@ -18,12 +18,12 @@ function ecouterEvenementSelectionne(){
   lecteurAudio.currentTime = 0;
   lecteurAudio.src = evenement.dataset.url;
 
-  lecteurAudio.play().catch((error)=> {
+  lecteurAudio.play().catch((error) => {
     console.error("Erreur de lecture :", error);
   });
 }
 
-function arreterLecture(){
+function arreterLecture() {
   lecteurAudio.pause();
 }
 
@@ -70,22 +70,28 @@ async function chargerAudios(jour) {
     }
 
     audios.forEach((audio, index) => {
-    const evenement = document.createElement("div");
-    evenement.classList.add("evenement-audio");
+      const evenement = document.createElement("div");
+      evenement.classList.add("evenement-audio");
 
-    evenement.dataset.url = audio.url;
-    evenement.dataset.index = index;
+      evenement.dataset.url = audio.url;
+      evenement.dataset.index = index;
 
-    const date = document.createElement("span");
-    date.textContent = audio.date || "ENREGISTREMENT";
+      const date = document.createElement("p");
+      date.textContent = audio.date || "ENREGISTREMENT";
 
-    evenement.appendChild(date);
-    liste.appendChild(evenement);
+      const lecteur = document.createElement("audio");
+
+      lecteur.controls = true;
+      lecteur.preload = "none";
+      lecteur.src = audio.url;
+
+      evenement.appendChild(date);
+      evenement.appendChild(lecteur);
+
+      liste.appendChild(evenement);
     });
 
-    liste.querySelector(".evenement-audio")
-    ?.classList.add("selectionne")
-
+    liste.querySelector(".evenement-audio")?.classList.add("selectionne");
   } catch (error) {
     console.error(error);
     liste.textContent = "Impossible de charger les audios.";
