@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import { HTMLMesh } from "three/examples/jsm/Addons.js";
+import {CSS3DRenderer, CSS3DObject} from "three/examples/jsm/renderers/CSS3DRenderer.js";
 
 // const listener = new THREE.AudioListener();
 // camera.add(listener);
@@ -13,42 +13,55 @@ import { HTMLMesh } from "three/examples/jsm/Addons.js";
 //   });
 // }
 
-const canvas = document.getElementById("canvas");
-const calendrier = document.getElementById("calendrier");
-const accueil = document.getElementById("accueil");
+const contenu = document.getElementById("calendrier");
 
-const contenu = accueil || calendrier;
+console.log("Ecran trouvé :", contenu);
 
-if (canvas && contenu) {
+if (contenu) {
   const scene = new THREE.Scene();
 
   const camera = new THREE.PerspectiveCamera(
     45,
     window.innerWidth / window.innerHeight,
-    0.1,
-    100,
+    1,
+    5000
   );
-  camera.position.z = 2;
 
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+  camera.position.set(0, 0, 1100);
+  camera.lookAt(0, 0, 0);
 
-  renderer.setPixelRatio(1);
+  const renderer = new CSS3DRenderer();
+
   renderer.setSize(window.innerWidth, window.innerHeight);
 
-  const mesh = new HTMLMesh(contenu);
-  mesh.scale.setScalar(2);
-  scene.add(mesh);
+  renderer.domElement.style.position = "fixed";
+  renderer.domElement.style.top = "0";
+  renderer.domElement.style.left = "0";
+  renderer.domElement.style.width = "100%";
+  renderer.domElement.style.height = "100%";
+  renderer.domElement.style.zIndex = "10";
+
+  document.body.appendChild(renderer.domElement);
+
+  const ecran = new CSS3DObject(contenu);
+
+  ecran.position.set(0, 0, 0);
+
+  ecran.scale.setScalar(0.85);
+
+  scene.add(ecran);
 
   function animate() {
-    // mesh.rotation.x += 0.01;
+    requestAnimationFrame(animate);
     renderer.render(scene, camera);
   }
 
-  renderer.setAnimationLoop(animate);
+  animate();
 
   window.addEventListener("resize", () => {
     camera.aspect = window.innerWidth / window.innerHeight;
     camera.updateProjectionMatrix();
+
     renderer.setSize(window.innerWidth, window.innerHeight);
   });
 }
