@@ -23,6 +23,8 @@
      display: flex;
      flex-direction: column;
      overflow: hidden;
+     border-radius: 90px;
+     overflow: hidden;
  }
 
  .contenu-page {
@@ -69,21 +71,23 @@
  .liste-audios {
      display: flex;
      flex-direction: column;
-     align-items: stretch;
-     gap: 12px;
-     margin: 20px;
+     gap: 14px;
+     margin: 15px 20px;
      font-family: inherit;
      overflow-y: auto;
      flex: 1;
      min-height: 0;
+     scrollbar-width: none;
 
  }
 
  .evenement-audio{
     width: 100%;
+    min-height: 58px;
     box-sizing: border-box;
     padding: 12px 15px;
-    margin-bottom: 8px;
+    margin: 0;
+    flex-shrink: 0;
  }
 
  .audio-commandes{
