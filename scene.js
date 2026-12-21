@@ -95,6 +95,39 @@ const scene = new THREE.Scene();
     const boutonREC = dictaphone.getObjectByName("dictaphone_bouton_rec");
     const molette = dictaphone.getObjectByName("dictaphone_molette");
 
+    const raycaster = new THREE.Raycaster();
+    const souris = new THREE.Vector2();
+
+    window.addEventListener("pointerdown", (event) => {
+      console.log("Clic reçu !");
+      if (contenu && contenu.contains(event.target)) return;
+
+      if(!boutonREC) {
+        console.log("Bouton REC introuvable");
+        return;
+      }
+      const rect = rendererCSS.domElement.getBoundingClientRect();
+
+      souris.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+      souris.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+
+      raycaster.setFromCamera(souris, camera);
+
+      const intersections = raycaster.intersectObject(boutonREC, true);
+
+      console.log("Clic détecté. Intersections :", intersections.length);
+
+      if (intersections.length > 0) {
+        console.log("Bouton REC touché");
+
+        if (typeof window.dictaphoneREC === "function"){
+          window.dictaphoneREC();
+        }else{
+          console.log("Fonction dictaphone REC introuvable !")
+        }
+      }
+    });
+
     if (ecranModele && contenu) {
       ecranModele.material.transparent = true;
       ecranModele.material.opacity = 0;

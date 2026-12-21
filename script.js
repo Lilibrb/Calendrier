@@ -258,3 +258,19 @@ const joursValides = [
 const jourInitial = joursValides.includes(jourChoisi) ? jourChoisi : "lundi";
 
 changerJour(jourInitial);
+
+window.dictaphoneREC = function () {
+  if (recorder && recorder.state === "recording") {
+    stopButton.click();
+  } else if (!recorder || recorder.state === "inactive") {
+    recordButton.click();
+  }
+};
+
+window.dictaphoneLecture = function () {
+  const evenement = document.querySelector(
+    ".contenu-page.actif .evenement-audio.selectionne"
+  );
+
+  evenement?.querySelector(".audio-lecture")?.click();
+};
