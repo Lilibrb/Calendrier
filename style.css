@@ -79,23 +79,89 @@
 
  }
 
- /* .evenement-audio {
-     padding: 12px 15px;
-     color: black;
-     font-size: 20px;
-     width: 100%;
-     box-sizing: border-box;
+ .evenement-audio{
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 15px;
+    margin-bottom: 8px;
  }
 
- .evenement-audio.selectionne {
-     background-color: #242b19;
-     color: white;
+ .audio-commandes{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width:100%;
  }
 
- .evenement-audio.selectionne::before {
-     content: "▶";
-     margin: 5px 10px 5px 0px;
- } */
+ .audio-lecture{
+    flex-shrink: 0;
+    border:none;
+    background: transparent;
+    color:black;
+    font-size: 22px;
+    cursor:pointer;
+    font-family: inherit;
+ }
+
+ .audio-date{
+    margin: 0;
+    font-family: inherit;
+    font-size: 17px;
+    white-space: nowrap;
+ }
+
+ .audio-progression{
+    flex: 1;
+    min-width: 40px;
+    height: 4px;
+    appearance: none;
+    background: #242b19;
+    cursor: pointer;
+ }
+
+ .audio-progression::-webkit-slider-thumb{
+    appearance: none;
+    width: 10px;
+    height: 10px;
+    background: black;
+    border-radius: 0;
+ }
+
+ .audio-temps {
+    font-family: inherit;
+    font-size: 15px;
+    min-width: 40px;
+ }
+
+ .evenement-audio.selectionne{
+    background-color: #242b19;
+    color: white;
+ }
+
+ .evenement-audio.selectionne .audio-lecture{
+    color:white;
+ }
+
+ .evenement-audio.evenement-audio.selectionne .audio-progression{
+    background: #64754b;
+ }
+
+ .evenement-audio.selectionne .audio-progression::-webkit-slider-thumb{
+    background: white;
+ }
+
+ .evenement-audio audio {
+    display: none;
+}
+
+.evenement-audio.en-lecture {
+    border-color: white;
+}
+
+.evenement-audio.en-lecture .audio-lecture {
+    color: white;
+    border-color: white;
+}
 
  h2 {
      margin: 10px 3%;
@@ -266,4 +332,13 @@
 
  #signal_ok .visible{
     visibility: visible;
+ }
+
+ .liste-audio{
+    overflow: auto;
+    scrollbar-width: none;
+ }
+
+ .liste-audios::-webkit-scrollbar{
+    display: none;
  }

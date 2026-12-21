@@ -77,17 +77,83 @@ async function chargerAudios(jour) {
       evenement.dataset.index = index;
 
       const date = document.createElement("p");
+      date.classList.add("audio-date");
       date.textContent = audio.date || "ENREGISTREMENT";
 
+      const commandes = document.createElement("div");
+      commandes.classList.add("audio-commandes");
+
+      const bouton = document.createElement("button");
+      bouton.classList.add("audio-lecture");
+      bouton.textContent = "▶";
+
+      const progression = document.createElement("input");
+      progression.type = "range";
+      progression.classList.add("audio-progression");
+      progression.min = 0;
+      progression.max = 100;
+      progression.value = 0;
+
+      const temps = document.createElement("span");
+      temps.classList.add("audio-temps");
+      temps.textContent = "0:00";
+
       const lecteur = document.createElement("audio");
-
-      lecteur.controls = true;
-      lecteur.preload = "none";
       lecteur.src = audio.url;
+      lecteur.preload = "metadata";
 
-      evenement.appendChild(date);
-      evenement.appendChild(lecteur);
+      bouton.addEventListener("click", () => {
+        document.querySelectorAll(".evenement-audio audio").forEach((autre) =>{
+          if(autre !== lecteur){
+            autre.pause();
 
+            const autreEvenement = autre.closest(".evenement-audio");
+
+            if (autreEvenement){
+              autreEvenement.querySelector(".audio-lecture").textContent = "▶";
+              autreEvenement.classList.remove("en-lecture");
+            }
+          }
+        });
+
+        if(lecteur.paused){
+          lecteur.play();
+          bouton.textContent = "Ⅱ";
+          evenement.classList.add("en-lecture");
+        }else{
+          lecteur.pause();
+          bouton.textContent = "▶";
+          evenement.classList.remove("en-lecture");
+        }
+      });
+
+      lecteur.addEventListener("timeupdate", () =>{
+        if (lecteur.duration){
+          progression.value = (lecteur.currentTime / lecteur.duration) * 100;
+          const minutes = Math.floor(lecteur.currentTime / 60);
+          const secondes = Math.floor(lecteur.currentTime % 60);
+          temps.textContent = `${minutes}:${String(secondes).padStart(2, "0")}`;
+        }
+      });
+
+      progression.addEventListener("input", () => {
+        if (lecteur.duration){
+          lecteur.currentTime = (progression.value / 100) * lecteur.duration;
+        }
+      });
+
+      lecteur.addEventListener("ended", () => {
+        bouton.textContent = "▶";
+        evenement.classList.remove("en-lecture");
+        progression.value = 0;
+      });
+
+      commandes.append(bouton, date, progression, temps);
+      evenement.append(commandes, lecteur);
+
+      if (index === 0){
+        evenement.classList.add("selectionne");
+      }
       liste.appendChild(evenement);
     });
 
