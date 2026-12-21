@@ -8,6 +8,13 @@ const informationsJours = {
   dimanche: "DIM 17",
 };
 
+const progression = document.getElementById("progression");
+const messageChargement = document.getElementById("message_chargement");
+
+progression.addEventListener("animationend", () => {
+  messageChargement.textContent = "SIGNAL OK";
+});
+
 async function actualiserNombreEvenements(jour) {
   const affichage = document.getElementById("nombre-evenements");
 

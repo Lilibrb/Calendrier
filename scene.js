@@ -13,7 +13,9 @@ import {CSS3DRenderer, CSS3DObject} from "three/examples/jsm/renderers/CSS3DRend
 //   });
 // }
 
-const contenu = document.getElementById("calendrier");
+const contenu = 
+document.getElementById("accueil") ||
+document.getElementById("calendrier");
 
 console.log("Ecran trouvé :", contenu);
 

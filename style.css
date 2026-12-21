@@ -33,6 +33,17 @@
     box-sizing: border-box;
  }
 
+ .contenu-page .entete{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 5% 3% 2%;
+ }
+
+ .contenu-page .entete h2{
+    margin: 10px 3%;
+ }
+
  .contenu-page.actif {
      display: flex;
      flex-direction: column;
@@ -46,13 +57,13 @@
      display: flex;
      justify-content: space-between;
      align-items: center;
-     margin: 2% 3%;
+     margin: 5% 3% 2%;
      gap: 10px;
  }
 
  .separateur {
      border: 1px solid black;
-     margin: 2%;
+     margin: 4%;
  }
 
  .liste-audios {
@@ -92,15 +103,21 @@
 
  .footer {
      width: 100%;
-     padding: 10px 0;
+     padding: 10px 2%;
+     box-sizing: border-box;
+ }
+
+ .footer .separateur{
+    margin: 2%;
  }
 
  .basdepage {
      display: flex;
      justify-content: space-between;
      align-items: center;
+     flex-wrap: wrap;
      gap: 10px;
-     margin: 2% 3%;
+     margin: 2% 3% 5%;
  }
 
  .jours {
@@ -109,7 +126,7 @@
      align-items: center;
      flex-wrap: wrap;
      gap: 8px;
-     margin: 3%;
+     margin: 1% 3% 2% 4%;
  }
 
  .dates {
@@ -126,10 +143,30 @@
  }
 
  .container_jours {
-     width: 94%;
-     margin: 3% auto;
+     width: 92%;
+     min-height: 220px;
+     margin: 2% auto;
      border: 2px solid black;
+     box-sizing: border-box;
      text-align: center;
+     display: flex;
+     flex-direction: column;
+     justify-content: center;
+ }
+
+ #contenu_accueil .container_jours{
+    min-height: 190px;
+    margin: 1% auto;
+ }
+
+ #contenu_accueil .footer{
+    margin-top: auto;
+    padding: 0 2%;
+    flex-shrink: 0;
+ }
+
+ #contenu_accueil .basdepage{
+    margin: 1% 3% 4%;
  }
 
  .dates.actif {
@@ -140,8 +177,7 @@
  }
 
  #accueil {
-     position: relative;
-     isolation: isolate;
+    height: 560px;
  }
 
  #ecran_chargement {
@@ -181,12 +217,18 @@
  #contenu_accueil {
      display: none;
      width: 100%;
-     height: 100%;
+     flex: 1;
+     min-height: 0;
+     box-sizing: border-box;
      flex-direction: column;
  }
 
  #contenu_accueil.charge {
      display: flex;
+ }
+
+ #contenu_accueil .footer{
+    margin-top: auto;
  }
 
  @keyframes progression {
@@ -199,9 +241,14 @@
      }
  }
 
-#calendrier{
+#calendrier,
+#accueil {
+    display: flex;
+    flex-direction: column;
     width: 900px;
     height: 650px;
+    box-sizing: border-box;
+    background-color: #64754b;
 }
 
  audio::-webkit-media-controls-panel {
@@ -211,4 +258,12 @@
  .commandes,
  .footer{
     flex-shrink: 0;
+ }
+
+ #signal_ok{
+    visibility: hidden;
+ }
+
+ #signal_ok .visible{
+    visibility: visible;
  }
