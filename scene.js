@@ -93,6 +93,7 @@ const scene = new THREE.Scene();
 
     const ecranModele = dictaphone.getObjectByName("dictaphone_ecran");
     const boutonREC = dictaphone.getObjectByName("dictaphone_bouton_rec");
+    const boutonLecture = dictaphone.getObjectByName("dictaphone_play_pause");
     const molette = dictaphone.getObjectByName("dictaphone_molette");
 
     const raycaster = new THREE.Raycaster();
@@ -113,20 +114,42 @@ const scene = new THREE.Scene();
 
       raycaster.setFromCamera(souris, camera);
 
-      const intersections = raycaster.intersectObject(boutonREC, true);
-
-      console.log("Clic détecté. Intersections :", intersections.length);
+      const intersections = raycaster.intersectObjects(
+        [boutonREC, boutonLecture].filter(Boolean),
+        true
+      );
 
       if (intersections.length > 0) {
-        console.log("Bouton REC touché");
+        const objet = intersections[0].object;
 
-        if (typeof window.dictaphoneREC === "function"){
-          window.dictaphoneREC();
-        }else{
-          console.log("Fonction dictaphone REC introuvable !")
+        let parent = objet;
+        let boutonDetecte = null;
+
+        while (parent && parent !== dictaphone) {
+          if (parent === boutonREC){
+            boutonDetecte = "rec";
+            break;
+          }
+
+          if (parent === boutonLecture){
+            boutonDetecte = "lecture";
+            break;
+          }
+
+          parent = parent.parent;
+        }
+
+        if (boutonDetecte === "rec"){
+          console.log("Bouton REC touché");
+          window.dictaphoneREC?.();
+        }
+
+        if (boutonDetecte === "lecture") {
+          console.log("Bouton Lecture touché");
+          window.dictaphoneLecture?.();
         }
       }
-    });
+      });
 
     if (ecranModele && contenu) {
       ecranModele.material.transparent = true;

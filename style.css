@@ -346,3 +346,8 @@
  .liste-audios::-webkit-scrollbar{
     display: none;
  }
+
+ #record,
+ #stop {
+    display: none;
+ }
