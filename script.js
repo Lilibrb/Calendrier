@@ -342,11 +342,25 @@ window.changerAudioSelection = function (direction) {
     audio.classList.contains("selectionne")
   );
 
-  if (index === -1) index = 0;
-  else index = (index + direction + evenements.length) % evenements.length;
+  if (index === -1) {
+    index = 0;
+  } else {
+    index = (index + direction + evenements.length) % evenements.length;
+  }
 
-  evenements.forEach(audio => {
-    audio.classList.remove("selectionne");
+  evenements.forEach(evenement => {
+    const lecteur = evenement.querySelector("audio");
+    const bouton = evenement.querySelector(".audio-lecture");
+
+    if(lecteur){
+      lecteur.pause();
+      lecteur.currentTime = 0;
+    }
+
+    if (bouton) bouton.textContent = "▶";
+
+    evenement.classList.remove("en-lecture");
+    evenement.classList.remove("selectionne");
   });
 
   evenements[index].classList.add("selectionne");
