@@ -330,3 +330,24 @@ window.dictaphoneLecture = function () {
 
   evenement?.querySelector(".audio-lecture")?.click();
 };
+
+window.changerAudioSelection = function (direction) {
+  const page = document.querySelector(".contenu-page.actif");
+  if (!page) return;
+
+  const evenements = [...page.querySelectorAll(".evenement-audio")];
+  if (evenements.length === 0) return;
+
+  let index = evenements.findIndex(audio =>
+    audio.classList.contains("selectionne")
+  );
+
+  if (index === -1) index = 0;
+  else index = (index + direction + evenements.length) % evenements.length;
+
+  evenements.forEach(audio => {
+    audio.classList.remove("selectionne");
+  });
+
+  evenements[index].classList.add("selectionne");
+};

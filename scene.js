@@ -96,6 +96,24 @@ const scene = new THREE.Scene();
     const boutonLecture = dictaphone.getObjectByName("dictaphone_play_pause");
     const molette = dictaphone.getObjectByName("dictaphone_molette");
 
+    window.addEventListener("keydown", (event) => {
+      if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+
+      event.preventDefault();
+
+      if (!molette) return;
+
+      if (event.key === "ArrowRight") {
+        molette.rotation.y -= 0.25;
+        window.changerAudioSelection?.(1);
+      }
+
+      if (event.key === "ArrowLeft") {
+        molette.rotation.y += 0.25;
+        window.changerAudioSelection?.(-1);
+      }
+    });
+
     const raycaster = new THREE.Raycaster();
     const souris = new THREE.Vector2();
 
