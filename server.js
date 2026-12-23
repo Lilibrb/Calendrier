@@ -168,6 +168,42 @@ const server = createServer(async (request, response) => {
     return;
   }
 
+  if (request.method === "DELETE" && url.pathname === "/api/voix") {
+    try {
+      const jour = url.searchParams.get("jour");
+      const fichier = url.searchParams.get("fichier");
+
+      if (!JOURS.includes(jour)){
+        throw new Error("Jour invalide");
+      }
+
+      if(!fichier || !/^[a-f0-9-]+\.mp3$/.test(fichier)) {
+        throw new Error("Nom de fichier invalide");
+    }
+    await unlink(join(VOICES_FOLDER, jour, fichier));
+
+    response.writeHead(200, {
+      "Content-Type": "application/json",
+    });
+
+    response.end(JSON.stringify({success: true}));
+
+    console.log("Audio supprimé :", fichier);
+  } catch (error) {
+    console.error("Erreur suppression :", error);
+    console.error("Chemin recherché :", join(VOICES_FOLDER, jour, fichier));
+
+    response.writeHead(404, {
+      "Content-Type": "application/json",
+    });
+
+    response.end(JSON.stringify({
+      error: "Impossible de supprimer cet audio",
+    }))
+  }
+  return;
+}
+
   if (request.method === "GET" && url.pathname === "/api/voix") {
     try {
       const jour = url.searchParams.get("jour");

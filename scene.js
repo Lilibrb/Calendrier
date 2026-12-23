@@ -94,6 +94,7 @@ const scene = new THREE.Scene();
     const ecranModele = dictaphone.getObjectByName("dictaphone_ecran");
     const boutonREC = dictaphone.getObjectByName("dictaphone_bouton_rec");
     const boutonLecture = dictaphone.getObjectByName("dictaphone_play_pause");
+    const boutonCorbeille = dictaphone.getObjectByName("dictaphone_bouton_corbeille");
     const molette = dictaphone.getObjectByName("dictaphone_molette");
 
     window.addEventListener("keydown", (event) => {
@@ -103,14 +104,14 @@ const scene = new THREE.Scene();
 
       if (!molette) return;
 
-      if (event.key === "ArrowRight") {
-        molette.rotation.y -= 0.25;
-        window.changerAudioSelection?.(1);
-      }
+      const direction = event.key === "ArrowRight"? 1 : -1;
 
-      if (event.key === "ArrowLeft") {
-        molette.rotation.y += 0.25;
-        window.changerAudioSelection?.(-1);
+      molette.rotation.y -= direction * 0.25;
+
+      if (document.querySelector(".confirmation-suppression")){
+        window.changerChoixConfirmation?.(direction);
+      }else{
+        window.changerAudioSelection?.(direction);
       }
     });
 
@@ -133,7 +134,7 @@ const scene = new THREE.Scene();
       raycaster.setFromCamera(souris, camera);
 
       const intersections = raycaster.intersectObjects(
-        [boutonREC, boutonLecture].filter(Boolean),
+        [boutonREC, boutonLecture, boutonCorbeille, molette].filter(Boolean),
         true
       );
 
@@ -154,6 +155,16 @@ const scene = new THREE.Scene();
             break;
           }
 
+          if(parent === boutonCorbeille){
+            boutonDetecte = "corbeille";
+            break;
+          }
+
+          if (parent === molette){
+            boutonDetecte = "molette";
+            break;
+          }
+
           parent = parent.parent;
         }
 
@@ -165,6 +176,15 @@ const scene = new THREE.Scene();
         if (boutonDetecte === "lecture") {
           console.log("Bouton Lecture touché");
           window.dictaphoneLecture?.();
+        }
+
+        if (boutonDetecte === "corbeille"){
+          console.log("Bouton Corbeille touché");
+          window.supprimerAudioSelectionne?.();
+        }
+
+        if (boutonDetecte === "molette"){
+          window.validerSelection?.();
         }
       }
       });
@@ -215,7 +235,7 @@ const scene = new THREE.Scene();
       THREE.MathUtils.degToRad(camera.fov / 2)
     );
 
-    camera.position.set(0, 0, distance * 1.8);
+    camera.position.set(0, 0, distance * 1.4);
     camera.lookAt(0, 0, 0);
   }, 
 undefined,

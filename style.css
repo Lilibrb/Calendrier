@@ -351,3 +351,53 @@
  #stop {
     display: none;
  }
+
+ .confirmation-suppression{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 380px;
+    min-height: 0;
+    max-width: 80%;
+    height: auto;
+    padding: 25px 20px;
+    box-sizing: border-box;
+    background-color: #101b16;
+    color: #7cff9b;
+    border: 1px solid #7cff9b;
+    border-radius: 8px;
+    text-align: center;
+    font-family: inherit;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+ }
+
+ .confirmation-boutons{
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+ }
+
+ .confirmation-suppression p {
+    margin: 0 0 12px;
+    font-size: 20px;
+ }
+
+ .confirmation-boutons button {
+    background: transparent;
+    color: #7cff9b;
+    border: 1px solid #7cff9b;
+    padding: 12px 25px;
+    cursor: pointer;
+    font-family: monospace;
+    font-size: 16px;
+ }
+
+ .confirmation-boutons button.choix-actif{
+    background: #7cff9b;
+    color: #101b16;
+ }

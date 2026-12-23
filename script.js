@@ -7,6 +7,32 @@ let jourEnregistrement = null;
 
 let lecteurAudio = new Audio();
 
+function afficherMessage(texte) {
+  const ecran = document.getElementById("calendrier") || document.getElementById("accueil");
+
+  if(!ecran) {
+    console.error("Ecran du talkie introuvable");
+    return;
+  }
+
+  let message = ecran.querySelector(".message-interface");
+
+  if(!message) {
+    message = document.createElement("div");
+    message.className = "message-interface";
+    ecran.appendChild(message);
+  }
+
+  message.textContent = texte;
+  message.classList.add("visible");
+
+  clearTimeout(message.timer);
+
+  message.timer = setTimeout(() => {
+    message.classList.remove("visible");
+  }, 3000)
+}
+
 function ecouterEvenementSelectionne() {
   const evenement = document.querySelector(
     ".contenu-page.actif .evenement-audio.selectionne",
@@ -364,4 +390,114 @@ window.changerAudioSelection = function (direction) {
   });
 
   evenements[index].classList.add("selectionne");
+
+  evenements[index].scrollIntoView({
+    behavior: "smooth",
+    block: "nearest"
+  })
+};
+
+let choixConfirmation = "oui";
+let actionConfirmationOui = null;
+
+function confirmerSupression(onOui){
+  const ecran = document.getElementById("calendrier")
+  || document.getElementById("accueil");
+
+  if (!ecran) return;
+
+  ecran.querySelector(".confirmation-suppression")?.remove();
+
+  choixConfirmation = "oui";
+  actionConfirmationOui = onOui;
+
+  const boite = document.createElement("div");
+  boite.className = "confirmation-suppression";
+
+  boite.innerHTML = `
+  <p>SUPPRIMER CET AUDIO ?</p>
+  <div class="confirmation-boutons">
+  <button data-choix="oui" class="choix-actif">OUI</button>
+  <button data-choix="non">NON</button>
+  </div>
+  `;
+
+  ecran.appendChild(boite);
+}
+
+window.changerChoixConfirmation = function(direction){
+  const boite = document.querySelector(".confirmation-suppression");
+  if (!boite) return;
+
+  const boutonActif = boite.querySelector(".choix-actif");
+  const choixActuel = boutonActif?.dataset.choix || "oui";
+
+  choixConfirmation = choixActuel === "oui" ? "non" : "oui";
+
+  boite.querySelectorAll("button").forEach(bouton => {
+    bouton.classList.toggle(
+      "choix-actif",
+      bouton.dataset.choix === choixConfirmation
+    );
+  });
+};
+
+window.validerSelection = function() {
+  const boite = document.querySelector(".confirmation-suppression");
+  if(!boite) return;
+
+  const boutonActif = boite.querySelector(".choix-actif");
+  const choix = boutonActif?.dataset.choix;
+
+  boite.remove();
+
+  if (choix === "oui"){
+    const action = actionConfirmationOui;
+    actionConfirmationOui = null;
+    action?.();
+  }else{
+    actionConfirmationOui = null;
+  }
+};
+
+window.supprimerAudioSelectionne = function () {
+  const page = document.querySelector(".contenu-page.actif");
+  if (!page) return;
+
+  const evenement = page.querySelector(".evenement-audio.selectionne");
+  if (!evenement) {
+    afficherMessage("Aucun audio sélectionné");
+    return;
+  }
+
+  confirmerSupression(async () => {
+  const url = evenement.dataset.url;
+  const fichier = url.split("/").pop();
+  const  jour = document.body.dataset.jour;
+
+  try {
+    const response = await fetch(
+      `/api/voix?jour=${encodeURIComponent(jour)}&fichier=${encodeURIComponent(fichier)}`,
+      {method: "DELETE"}
+    );
+
+    if (!response.ok) throw new Error("Supression impossible");
+
+    evenement.querySelector("audio")?.pause();
+    evenement.remove();
+
+    const audiosRestants = [...page.querySelectorAll(".evenement-audio")];
+
+    if (audiosRestants.length > 0){
+      audiosRestants[0].classList.add("selectionne");
+    }else{
+      page.querySelector(".liste-audios").textContent = "AUCUN EVENEMENT";
+    }
+
+    afficherMessage("AUDIO SUPPRIME");
+
+  } catch (error) {
+    console.error(error);
+  }
+});
 };
