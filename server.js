@@ -68,7 +68,7 @@ async function saveVoice(request, jour) {
   await writeFile(input, await readBody(request));
 
   try {
-    await run(ffmpegPath, [
+    const resultat = await run(ffmpegPath, [
       "-y",
       "-i",
       input,
@@ -78,6 +78,8 @@ async function saveVoice(request, jour) {
       "4",
       output,
     ]);
+
+    console.log("Conversion FFmpeg :", resultat.stderr);
   } finally {
     await unlink(input).catch(() => {});
   }

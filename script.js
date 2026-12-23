@@ -100,7 +100,21 @@ async function chargerAudios(jour) {
 
       const lecteur = document.createElement("audio");
       lecteur.src = audio.url;
+      lecteur.volume = 1;
+      lecteur.muted = false;
       lecteur.preload = "metadata";
+
+      lecteur.addEventListener("canplay", () => {
+        console.log("MP3 prêt :", lecteur.src);
+      });
+
+      lecteur.addEventListener("playing", () => {
+        console.log("Lecture audio démarrée");
+      });
+
+      lecteur.addEventListener("error", () => {
+        console.log("Erreur audio :", lecteur.error);
+      });
 
       bouton.addEventListener("click", () => {
         document.querySelectorAll(".evenement-audio audio").forEach((autre) =>{
@@ -117,10 +131,15 @@ async function chargerAudios(jour) {
         });
 
         if(lecteur.paused){
-          lecteur.play();
+          lecteur.play()
+          .then(() => {
           bouton.textContent = "Ⅱ";
           evenement.classList.add("en-lecture");
-        }else{
+        })
+          .catch((error) => {
+            console.error("Echec de lecture :", error);
+          });
+        }else {
           lecteur.pause();
           bouton.textContent = "▶";
           evenement.classList.remove("en-lecture");
@@ -170,11 +189,45 @@ recordButton.addEventListener("click", async () => {
       audio: true,
     });
 
+    const contexteAudio = new AudioContext();
+    const sourceMicro = contexteAudio.createMediaStreamSource(stream);
+    const analyseur = contexteAudio.createAnalyser();
+
+    sourceMicro.connect(analyseur);
+    analyseur.fftSize = 2048;
+
+    const donnees = new Uint8Array(analyseur.fftSize);
+
+    const verifierMicro = setInterval(() => {
+      analyseur.getByteTimeDomainData(donnees);
+
+      let somme = 0;
+
+      for (const valeur of donnees){
+        somme += (valeur - 128) ** 2;
+      }
+      const volume = Math.sqrt(somme / donnees.length);
+
+      console.log("Volume micro :", volume.toFixed(4));
+    }, 500);
+
+    const piste = stream.getAudioTracks()[0];
+
+    console.log("Micro utilisé :", piste.label);
+    console.log("Micro actif :", piste.enabled);
+    console.log("Micro état :", piste.readyState)
+
+    recorder = new MediaRecorder(stream);
+
+    console.log("Format audio :", recorder.mimeType);
+
     jourEnregistrement = document.body.dataset.jour;
     recorder = new MediaRecorder(stream);
     chunks = [];
 
     recorder.addEventListener("dataavailable", (event) => {
+      console.log("Données audio reçues :", event.data.size, "octets");
+
       if (event.data.size > 0) {
         chunks.push(event.data);
       }
@@ -182,6 +235,9 @@ recordButton.addEventListener("click", async () => {
 
     recorder.addEventListener("stop", async () => {
       stream.getTracks().forEach((track) => track.stop());
+
+      clearInterval(verifierMicro);
+      contexteAudio.close();
 
       const type = recorder.mimeType;
       const blob = new Blob(chunks, { type });
