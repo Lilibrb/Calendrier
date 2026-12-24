@@ -91,7 +91,7 @@ async function chargerAudios(jour) {
     liste.innerHTML = "";
 
     if (audios.length === 0) {
-      liste.textContent = "AUCUN EVENEMENT";
+      liste.textContent = "RIEN EN VUE POUR LE MOMENT...";
       return;
     }
 
@@ -337,6 +337,12 @@ const joursValides = [
   "dimanche",
 ];
 
+if (joursValides.includes(jourChoisi)){
+  changerJour(jourChoisi);
+}else{
+  changerJour("lundi");
+}
+
 const jourInitial = joursValides.includes(jourChoisi) ? jourChoisi : "lundi";
 
 changerJour(jourInitial);
@@ -493,8 +499,6 @@ window.supprimerAudioSelectionne = function () {
     }else{
       page.querySelector(".liste-audios").textContent = "AUCUN EVENEMENT";
     }
-
-    afficherMessage("AUDIO SUPPRIME");
 
   } catch (error) {
     console.error(error);

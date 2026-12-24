@@ -96,6 +96,7 @@ const scene = new THREE.Scene();
     const boutonLecture = dictaphone.getObjectByName("dictaphone_play_pause");
     const boutonCorbeille = dictaphone.getObjectByName("dictaphone_bouton_corbeille");
     const molette = dictaphone.getObjectByName("dictaphone_molette");
+    const boutonMenu = dictaphone.getObjectByName("dictaphone_menu");
 
     window.addEventListener("keydown", (event) => {
       if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
@@ -104,13 +105,15 @@ const scene = new THREE.Scene();
 
       if (!molette) return;
 
-      const direction = event.key === "ArrowRight"? 1 : -1;
+      const direction = event.key === "ArrowRight" ? 1 : -1;
 
       molette.rotation.y -= direction * 0.25;
 
       if (document.querySelector(".confirmation-suppression")){
         window.changerChoixConfirmation?.(direction);
-      }else{
+      }else if (document.getElementById("accueil")) {
+        window.changerJourAccueil?.(direction);
+      } else {
         window.changerAudioSelection?.(direction);
       }
     });
@@ -134,7 +137,7 @@ const scene = new THREE.Scene();
       raycaster.setFromCamera(souris, camera);
 
       const intersections = raycaster.intersectObjects(
-        [boutonREC, boutonLecture, boutonCorbeille, molette].filter(Boolean),
+        [boutonREC, boutonLecture, boutonCorbeille, boutonMenu, molette].filter(Boolean),
         true
       );
 
@@ -165,6 +168,11 @@ const scene = new THREE.Scene();
             break;
           }
 
+          if (parent === boutonMenu){
+            boutonDetecte = "menu";
+            break;
+          }
+
           parent = parent.parent;
         }
 
@@ -184,7 +192,15 @@ const scene = new THREE.Scene();
         }
 
         if (boutonDetecte === "molette"){
+          if (document.getElementById("accueil")){
+            window.ouvrirJourAccueil?.();
+          }else{
           window.validerSelection?.();
+        }
+        }
+
+        if (boutonDetecte === "menu"){
+          window.location.href = "/accueil.html";
         }
       }
       });

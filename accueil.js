@@ -8,6 +8,18 @@ const informationsJours = {
   dimanche: "DIM 17",
 };
 
+const listeJours = [
+  "lundi",
+  "mardi",
+  "mercredi",
+  "jeudi",
+  "vendredi",
+  "samedi",
+  "dimanche"
+];
+
+let indexJourSelectionne = 0;
+
 const progression = document.getElementById("progression");
 const messageChargement = document.getElementById("message_chargement");
 
@@ -59,6 +71,7 @@ function selectionnerJour(jour) {
   });
 
   actualiserNombreEvenements(jour);
+  indexJourSelectionne = listeJours.indexOf(jour);
 }
 
 function terminerChargement() {
@@ -66,8 +79,6 @@ function terminerChargement() {
   const contenu = document.getElementById("contenu_accueil");
 
   if (!ecran || !contenu) return;
-
-  // document.getElementById("signal_ok").style.display = "block";
 
   setTimeout(() => {
     ecran.style.display = "none";
@@ -78,3 +89,18 @@ function terminerChargement() {
 setTimeout(terminerChargement, 3000);
 
 window.selectionnerJour = selectionnerJour;
+
+window.changerJourAccueil = function(direction){
+  indexJourSelectionne =
+  (indexJourSelectionne + direction + listeJours.length)
+  % listeJours.length;
+
+  selectionnerJour(listeJours[indexJourSelectionne]);
+  };
+
+  window.ouvrirJourAccueil = function(){
+    const jour = listeJours[indexJourSelectionne];
+    window.location.href = `index.html?jour=${jour}`;
+  };
+
+  selectionnerJour("lundi");
